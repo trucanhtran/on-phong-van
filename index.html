@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>Ôn phỏng vấn backend</title>
+<meta name="claude:search" content="Interview practice site in Vietnamese and English for a mid-level Ruby on Rails backend interview at a fintech company. Flashcards on database, backend, payments and distributed systems, with a timer and spoken English answers, a race condition simulator, a quiz and story outlines. Stone, black and brick red look.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#f1ede7);--panel:light-dark(#fff,#24211e);--mute:light-dark(#5d5751,#b3aba2);--line:light-dark(#cbc5bd,#443e39);--red:light-dark(#c8371e,#ff7a5f);--on:light-dark(#fff,#171513)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 'Schibsted Grotesk',system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1100px;margin:auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+h2{font-size:clamp(26px,3.5vw,36px);line-height:1.1;margin:0 0 8px}
+h3{font-size:20px;line-height:1.3;margin:0 0 8px}
+p{margin:0 0 12px;max-width:68ch}.mute{color:var(--mute)}
+button{font:inherit;font-weight:500;min-height:44px;padding:8px 16px;border:1px solid var(--ink);background:transparent;color:inherit;border-radius:4px;cursor:pointer}
+button.main{background:var(--red);border-color:var(--red);color:var(--on)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+nav{display:flex;flex-wrap:wrap;gap:4px 20px;margin-bottom:24px}
+nav a{color:inherit;padding-block:10px}
+.card{background:var(--panel);border-radius:6px;padding:clamp(20px,4vw,40px);margin-block:16px}
+.q{font-size:clamp(23px,3.4vw,34px);line-height:1.2;font-weight:700;margin:8px 0 6px;max-width:28ch}
+.say{border-top:1px solid var(--line);margin-top:16px;padding-top:16px;font-size:18px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:16px}.bar i{display:block;height:100%;background:var(--red)}
+#time{font-variant-numeric:tabular-nums;font-weight:700;margin-left:auto}
+.dark{background:#141210;color:#f1ede7}
+.dark button{border-color:#f1ede7}.dark button[aria-pressed=true]{background:#f1ede7;color:#141210}
+.dark button.main{background:#ff7a5f;border-color:#ff7a5f;color:#141210}
+.lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-block:20px}
+.lanes ol{list-style:none;margin:0;padding:0;display:grid;gap:8px;align-content:start}
+.lanes li{background:#2c2825;border-radius:4px;padding:10px 12px;font-size:15px}
+.big{font-size:clamp(34px,6vw,60px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.bad{color:#ff7a5f}
+.opts{display:grid;gap:8px;margin-top:16px}.opts button{text-align:left}
+.opts .ok{background:var(--ink);color:var(--bg);opacity:1}.opts .no{border-color:var(--red);color:var(--red);opacity:1}
+details{border-top:1px solid var(--line);padding-block:6px}
+summary{cursor:pointer;font-weight:700;font-size:19px;padding-block:10px}
+li{margin-bottom:6px}
+.check{display:flex;gap:12px;align-items:flex-start;padding-block:10px;border-top:1px solid var(--line)}
+.check input{width:22px;height:22px;flex:none;accent-color:var(--red)}
+</style>
+</head>
+<body>
+<div class="band"><div class="in">
+<nav><a href="#cards">Thẻ câu hỏi</a><a href="#race">Race condition</a><a href="#quiz">Quiz</a><a href="#stories">Câu chuyện</a><a href="#ready">Checklist</a></nav>
+<h1>Ôn phỏng vấn backend</h1>
+<p class="mute">Đọc câu hỏi, trả lời thành tiếng, rồi mới mở đáp án.</p>
+<section id="cards">
+<div class="row" id="topics"></div>
+<div class="card">
+<div class="row"><span class="mute" id="meta"></span><span id="time" role="timer">1:30</span></div>
+<div class="q" id="q" lang="en"></div><p class="mute" id="qv"></p>
+<div id="ans" hidden><div class="say"><h3>Ý chính</h3><p id="av"></p></div><div class="say"><h3>Nói bằng tiếng Anh</h3><p id="ae" lang="en"></p></div></div>
+<div class="row" style="margin-top:20px">
+<button class="main" id="show">Xem đáp án</button><button id="timer">Bấm giờ 90 giây</button><button id="speak">Nghe tiếng Anh</button>
+<button id="again" hidden>Cần ôn lại</button><button class="main" id="known" hidden>Đã nắm</button><button id="skip">Câu khác</button></div>
+<div class="bar"><i id="prog"></i></div>
+<div class="row" style="margin-top:8px"><span class="mute" id="count" aria-live="polite"></span><button id="reset" style="margin-left:auto">Học lại từ đầu</button></div>
+</div></section></div></div>
+
+<div class="band dark" id="race"><div class="in">
+<h2>Hai request cùng rút 80 từ ví có 100</h2>
+<p>Bấm từng bước để thấy tiền bị trừ sai, rồi bật khoá và chạy lại.</p>
+<div class="row"><button id="nolock" aria-pressed="true">Không khoá</button><button id="lock" aria-pressed="false">SELECT … FOR UPDATE</button></div>
+<div class="lanes"><div><h3>Request A</h3><ol id="la"></ol></div><div><h3>Request B</h3><ol id="lb"></ol></div></div>
+<div class="row" style="gap:16px 40px"><div><div class="big" id="bal">100</div>Số dư trong DB</div><div><div class="big" id="paid">0</div>Tiền đã chi ra</div></div>
+<p id="verdict" aria-live="polite" style="margin-top:16px;min-height:3.2em"></p>
+<div class="row"><button class="main" id="step">Bước tiếp</button><button id="restart">Chạy lại</button></div>
+</div></div>
+
+<div class="band" id="quiz"><div class="in"><h2>Quiz nhanh</h2><div class="card"><p class="mute" id="qn"></p><h3 id="qq"></h3><div class="opts" id="qo"></div><p id="qe" aria-live="polite" style="margin-top:16px"></p><button class="main" id="qnext" hidden>Câu tiếp</button></div></div></div>
+
+<div class="band" id="stories" style="background:var(--panel)"><div class="in"><h2>Câu chuyện của bạn</h2><p class="mute">Nhìn gợi ý, kể thành tiếng, rồi mở bản mẫu.</p><div id="st"></div></div></div>
+
+<div class="band" id="ready"><div class="in"><h2>Trước giờ phỏng vấn</h2><div id="ck"></div></div></div>
+
+<script>{
+const $=i=>document.getElementById(i);
+let S={known:{},ck:{}};try{S=Object.assign(S,JSON.parse(localStorage.getItem('pv')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('pv',JSON.stringify(S))}catch(e){}};
+const T={db:'Database',be:'Backend',pay:'Payment',ds:'Distributed'};
+// [topic, question, câu hỏi tiếng Việt, ý chính, English answer]
+const C=[
+['db','How does a database index work?','Index hoạt động thế nào?','Thường là B-tree: cấu trúc đã sắp xếp, trỏ tới dòng dữ liệu, nên DB không phải quét cả bảng. Đổi lại tốn dung lượng và làm chậm ghi.','An index is usually a B-tree. It keeps values sorted, so the database can find rows without scanning the whole table. The trade-off is extra storage and slower writes.'],
+['db','When would you not add an index?','Khi nào không nên thêm index?','Bảng nhỏ, cột ít giá trị khác nhau (như boolean), bảng ghi rất nhiều, hoặc cột hiếm khi dùng để lọc, join, sắp xếp.','I would avoid it on small tables, on columns with few distinct values, or on write-heavy tables where the column is rarely used in queries.'],
+['db','Does column order matter in a composite index?','Thứ tự cột trong composite index có quan trọng không?','Có. Index (a, b) tốt khi lọc theo a, hoặc a và b. Chỉ lọc theo b thì thường không tận dụng tốt.','Yes. An index on a and b helps queries that filter by a, or by both. It usually does not help much when I filter only by b.'],
+['db','How do you investigate a slow query?','Bạn xử lý query chậm thế nào?','Tìm query qua log, chạy EXPLAIN ANALYZE, xem có quét toàn bảng hay ước lượng sai không, rồi thêm index hoặc viết lại query, và đo lại. Trong Rails nhớ kiểm tra N+1.','First I find the query in the logs. Then I run EXPLAIN ANALYZE to see where the time goes. I add an index or rewrite the query, and measure again. In Rails, I also check for N+1 queries.'],
+['db','What is ACID?','ACID là gì?','Atomicity: tất cả hoặc không gì cả. Consistency: luôn đúng ràng buộc. Isolation: transaction không làm hỏng nhau. Durability: đã commit thì không mất.','Atomicity means all or nothing. Consistency means the data always follows the rules. Isolation means transactions do not interfere with each other. Durability means committed data is not lost.'],
+['db','What is a race condition, and how do you prevent it?','Race condition là gì, ngăn thế nào?','Hai tiến trình cùng đọc và ghi một dữ liệu, kết quả tuỳ thứ tự chạy. Cách ngăn: khoá dòng, update nguyên tử, unique constraint, optimistic locking.','It happens when two processes change the same data at the same time and the result depends on timing. I can prevent it with a row lock, an atomic update, or a unique constraint.'],
+['db','Pessimistic or optimistic locking?','Khác nhau giữa hai kiểu khoá?','Pessimistic: khoá dòng trước (with_lock trong Rails), hợp khi hay tranh chấp, như số dư ví. Optimistic: dùng cột lock_version, báo lỗi nếu ai đó đã sửa, hợp khi ít tranh chấp.','Pessimistic locking locks the row first, so it fits high contention, like a wallet balance. Optimistic locking checks a version column when saving, so it fits cases where conflicts are rare.'],
+['db','What is a deadlock?','Deadlock là gì?','Hai transaction chờ khoá của nhau. DB sẽ huỷ một bên. Giảm bằng cách khoá theo cùng thứ tự, giữ transaction ngắn, và retry.','A deadlock is when two transactions wait for each other\'s locks. I reduce it by locking rows in the same order, keeping transactions short, and retrying when it happens.'],
+['be','What is the difference between sync and async processing?','Sync và async khác gì?','Sync: người gọi chờ xong. Async: trả lời trước, xử lý sau. Email, báo cáo, gọi API chậm nên chạy async.','With sync processing, the caller waits for the result. With async, we respond first and do the work later. I use async for emails, reports and slow API calls.'],
+['be','How do background jobs work in Rails?','Background job trong Rails chạy thế nào?','App đẩy job vào queue, worker riêng lấy ra chạy. Với Sidekiq, queue nằm trong Redis. Job có thể chạy lại nên phải idempotent; truyền ID thay vì cả object.','The app pushes a job to a queue, and a separate worker runs it. Sidekiq, for example, uses Redis. A job can run more than once, so it should be idempotent.'],
+['be','Why use a message queue?','Vì sao dùng message queue?','Tách các service, chịu được lúc tải tăng đột ngột, và retry khi bên nhận lỗi. Đổi lại phức tạp hơn và phải xử lý message trùng.','It decouples services, absorbs traffic spikes, and lets us retry when a consumer fails. The cost is more complexity, and we must handle duplicate messages.'],
+['be','What is event-driven architecture?','Event-driven architecture là gì?','Service phát ra sự kiện, ví dụ payment_succeeded; các service khác tự lắng nghe và phản ứng. Bên phát không cần biết ai đang nghe.','Services publish events, like payment succeeded, and other services react to them. The publisher does not need to know who is listening.'],
+['be','What happens when a job keeps failing?','Job lỗi liên tục thì sao?','Retry với thời gian chờ tăng dần, giới hạn số lần, rồi chuyển vào dead letter queue và báo động để người kiểm tra.','I retry with exponential backoff and a limit. After that, the job goes to a dead letter queue, and we get an alert to investigate.'],
+['pay','How would you integrate a payment gateway?','Bạn tích hợp payment gateway thế nào?','Tạo payment trạng thái pending, gọi gateway kèm idempotency key, nhận kết quả qua webhook, xác minh chữ ký, cập nhật trạng thái, và đối soát định kỳ.','I create a pending payment, then call the gateway with an idempotency key. The final result comes through a webhook. I verify the signature, update the status, and run reconciliation regularly.'],
+['pay','What is idempotency, and why does it matter in payments?','Idempotency là gì, vì sao quan trọng?','Gửi cùng request nhiều lần vẫn chỉ có một kết quả. Khi timeout rồi retry, khách không bị trừ tiền hai lần. Làm bằng idempotency key và unique constraint.','It means sending the same request many times has the same effect as sending it once. So if we retry after a timeout, the customer is not charged twice.'],
+['pay','How do you handle webhooks safely?','Xử lý webhook an toàn thế nào?','Kiểm tra chữ ký, lưu event ID để bỏ trùng, trả 200 nhanh, xử lý trong background. Không dựa vào thứ tự webhook đến.','I verify the signature, save the event ID to skip duplicates, return 200 quickly, and process it in a background job. I do not assume webhooks arrive in order.'],
+['pay','The gateway times out. What do you do?','Gateway bị timeout thì làm gì?','Timeout không có nghĩa là thất bại. Giữ pending, hỏi lại trạng thái hoặc retry với cùng idempotency key. Không tạo payment mới.','A timeout does not mean the payment failed. I keep it pending, then check the status or retry with the same idempotency key.'],
+['pay','How should you store money?','Lưu tiền kiểu gì?','Không dùng float vì sai số. Dùng decimal hoặc số nguyên theo đơn vị nhỏ nhất, kèm mã tiền tệ. JPY và VND không có phần lẻ khi thanh toán.','I never use floats, because of rounding errors. I use decimal, or an integer in the smallest unit, and always store the currency code.'],
+['ds','Monolith or microservices?','Monolith hay microservices?','Monolith: đơn giản, dễ deploy, dễ transaction. Microservices: deploy và scale riêng, nhưng thêm lỗi mạng, khó debug, khó giữ nhất quán.','A monolith is simpler to build, deploy and debug. Microservices let teams deploy and scale separately, but they add network failures and make consistency harder.'],
+['ds','How would you split a monolith?','Tách monolith thế nào?','Tách từng phần có ranh giới rõ, chuyển traffic dần (strangler pattern), mỗi service giữ dữ liệu riêng. Không viết lại tất cả một lần.','I would do it step by step. I pick one part with a clear boundary, move traffic to it gradually, and give it its own data. I would not rewrite everything at once.'],
+['ds','What is eventual consistency?','Eventual consistency là gì?','Dữ liệu giữa các service có thể lệch trong chốc lát, nhưng cuối cùng sẽ khớp. Ổn cho thống kê, cần cẩn thận với số dư.','Data in different services may be different for a short time, but it becomes the same eventually. That is fine for a dashboard, but I would be careful with balances.'],
+['ds','How do you keep data consistent across services?','Giữ dữ liệu nhất quán giữa các service?','Saga: chuỗi transaction cục bộ, lỗi thì chạy bước bù. Outbox: ghi event cùng transaction với dữ liệu để không mất event.','I can use the saga pattern: each service does a local transaction, and if one fails, we run compensating actions. The outbox pattern makes sure events are not lost.']];
+let topic='all',cur=-1,left=90,tick=0;
+const pool=()=>C.map((c,i)=>i).filter(i=>topic=='all'||C[i][0]==topic);
+const stop=()=>{clearInterval(tick);tick=0;left=90;$('time').textContent='1:30';$('timer').textContent='Bấm giờ 90 giây'};
+function reveal(v){$('ans').hidden=!v;$('show').hidden=v;$('again').hidden=$('known').hidden=!v}
+function next(){stop();try{speechSynthesis.cancel()}catch(e){}
+ const p=pool(),todo=p.filter(i=>!S.known[i]);let from=todo.length?todo:p;if(from.length>1)from=from.filter(i=>i!=cur);
+ cur=from[Math.floor(Math.random()*from.length)];const c=C[cur];
+ $('meta').textContent=T[c[0]];$('q').textContent=c[1];$('qv').textContent=c[2];$('av').textContent=c[3];$('ae').textContent=c[4];reveal(false);prog()}
+function prog(){const p=pool(),k=p.filter(i=>S.known[i]).length;$('prog').style.width=100*k/p.length+'%';$('count').textContent=k==p.length?'Bạn đã nắm hết '+k+' câu. Đang ôn lại ngẫu nhiên.':'Đã nắm '+k+'/'+p.length+' câu'}
+function tabs(){$('topics').innerHTML=Object.entries({all:'Tất cả',...T}).map(([k,v])=>`<button data-t="${k}" aria-pressed="${k==topic}">${v}</button>`).join('')}
+$('topics').onclick=e=>{const t=e.target.dataset.t;if(t){topic=t;tabs();next()}};
+$('show').onclick=()=>{stop();reveal(true)};$('skip').onclick=next;
+$('known').onclick=()=>{S.known[cur]=1;save();next()};$('again').onclick=()=>{delete S.known[cur];save();next()};
+$('reset').onclick=()=>{pool().forEach(i=>delete S.known[i]);save();next()};
+$('timer').onclick=()=>{if(tick)return stop();$('timer').textContent='Dừng';tick=setInterval(()=>{left--;$('time').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if(left<=0){clearInterval(tick);tick=0;left=90;$('time').textContent='Hết giờ';$('timer').textContent='Bấm giờ 90 giây'}},1000)};
+$('speak').onclick=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance($('ans').hidden?C[cur][1]:C[cur][4]);u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)}catch(e){$('speak').textContent='Máy này không đọc được'}};
+tabs();next();
+
+// race simulator: [lane, text, balance, paid]
+const R={no:[['a','Đọc số dư: 100',100,0],['b','Đọc số dư: 100',100,0],['a','100 ≥ 80, trả 80 và ghi số dư 20',20,80],['b','Vẫn tưởng là 100, trả 80 và ghi số dư 20',20,160]],
+yes:[['a','Khoá dòng, đọc số dư: 100',100,0],['b','Muốn đọc, phải chờ khoá',100,0],['a','Trả 80, ghi số dư 20, commit',20,80],['b','Có khoá, đọc số dư mới: 20',20,80],['b','20 < 80, từ chối',20,80]]};
+let mode='no',n=0;
+function race(){const s=R[mode],d=s.slice(0,n);for(const l of['a','b'])$('l'+l).innerHTML=d.filter(x=>x[0]==l).map(x=>`<li>${x[1]}</li>`).join('');
+ const z=d[n-1]||[0,0,100,0],end=n==s.length;$('bal').textContent=z[2];$('paid').textContent=z[3];$('paid').className='big'+(z[3]>100?' bad':'');
+ $('verdict').textContent=!end?'':mode=='no'?'Ví chỉ có 100 nhưng đã chi 160. Cả hai request đều đọc số dư cũ.':'Chỉ một request thành công. Trong Rails: wallet.with_lock { … }';
+ $('step').disabled=end;$('nolock').setAttribute('aria-pressed',mode=='no');$('lock').setAttribute('aria-pressed',mode=='yes')}
+$('step').onclick=()=>{n++;race()};$('restart').onclick=()=>{n=0;race()};$('nolock').onclick=()=>{mode='no';n=0;race()};$('lock').onclick=()=>{mode='yes';n=0;race()};n=2;race();
+
+// quiz: [question, options (first is right), why]
+const Q=[
+['Khách bấm "Thanh toán" hai lần vì mạng chậm. Cách nào ngăn trừ tiền hai lần chắc nhất?',['Idempotency key kèm unique constraint','Vô hiệu nút bấm bằng JavaScript','Tăng thời gian timeout của request'],'Chặn ở frontend chỉ giúp trải nghiệm. Backend phải tự nhận ra request trùng.'],
+['Có index (user_id, created_at). Query nào tận dụng tốt nhất?',['WHERE user_id = 5 ORDER BY created_at','WHERE created_at > now() - interval \'1 day\'','WHERE status = \'paid\' ORDER BY user_id DESC'],'Cột đầu của index được lọc, và dữ liệu đã sắp sẵn theo cột thứ hai.'],
+['Gateway timeout khi tạo payment. Bước đúng là gì?',['Giữ pending rồi kiểm tra trạng thái','Đánh dấu failed rồi báo khách trả lại','Tạo ngay một payment mới để thử lại'],'Timeout nghĩa là chưa biết kết quả, tiền có thể đã bị trừ.'],
+['Cột nào ít đáng đánh index riêng nhất?',['is_active, chỉ có true và false','email, mỗi người dùng một giá trị','order_id, dùng để join hằng ngày'],'Ít giá trị khác nhau thì index lọc được rất ít, trừ khi giá trị cần tìm rất hiếm.'],
+['Webhook đến hai lần với cùng event ID. Nên làm gì?',['Bỏ qua lần hai và vẫn trả 200','Xử lý lại lần hai để chắc chắn','Trả lỗi 500 để bên gửi dừng lại'],'Trả lỗi sẽ khiến bên gửi retry tiếp. Trả 200 cho biết đã nhận.'],
+['Kiểu dữ liệu nào hợp để lưu số tiền?',['decimal kèm mã tiền tệ','float kèm mã tiền tệ','string đã định dạng sẵn'],'Float có sai số làm tròn, còn string thì khó tính toán.'],
+['Số dư ví bị nhiều request sửa cùng lúc. Nên dùng gì?',['Khoá dòng trong transaction','Cache số dư trong Redis','Thêm index vào cột số dư'],'Khoá buộc các request lần lượt đọc số dư mới nhất.']];
+let qi=0,sc=0;
+const el=(t,x)=>{const b=document.createElement(t);b.textContent=x;return b};
+function quiz(){$('qe').textContent='';$('qnext').hidden=true;$('qo').replaceChildren();
+ if(qi==Q.length){$('qn').textContent='Kết quả';$('qq').textContent='Đúng '+sc+'/'+Q.length+' câu';$('qnext').hidden=false;$('qnext').textContent='Làm lại';return}
+ const[q,o,w]=Q[qi];$('qn').textContent='Câu '+(qi+1)+'/'+Q.length;$('qq').textContent=q;$('qnext').textContent=qi==Q.length-1?'Xem kết quả':'Câu tiếp';
+ const bs=o.map((x,i)=>{const b=el('button',x);b.onclick=()=>{if(!i)sc++;else b.className='no';bs[0].className='ok';bs.forEach(z=>z.disabled=true);$('qe').textContent=(i?'Chưa đúng. ':'Đúng rồi. ')+w;$('qnext').hidden=false};return b});
+ $('qo').append(...[...bs].sort(()=>Math.random()-.5))}
+$('qnext').onclick=()=>{if(qi==Q.length){qi=sc=0}else qi++;quiz()};quiz();
+
+const ST=[
+['Candidate search system','Elasticsearch, AI API. Vì sao chọn Elasticsearch? Phần nào khó nhất?','I built the candidate search system with Elasticsearch and AI API integration. It brought in 9 billion VND in revenue in six months.'],
+['Học RAG trong sáu tuần','Tài liệu từ tech lead, KNN, vector search. RAG chạy qua những bước nào?','On a six-week AI project, I had to learn RAG, the KNN algorithm and vector search quickly. Thanks to the documents my tech lead shared, I built the RAG service, integrated vector search with our database, and built the UI. It was delivered on time.'],
+['Lỗi ở tính năng lọc review','Hiểu nhầm yêu cầu, hỏi lại PO, lỗi null trên production, hotfix.','I built a feature to rank the reviews, but I misunderstood the requirement. I used the number of reviews instead of the highest rating. I clarified with the PO and fixed it. In production, null values caused an issue, so I released a hotfix. I learned to ask early and think about edge cases.'],
+['Ba ngày trước khi ra mắt','Salary survey, đổi yêu cầu, ưu tiên, làm việc sát với team.','Just before the launch, marketing changed the requirements, and I had only three days. I worked closely with the team to find the key changes and did those first. The feature launched on time.'],
+['Automation testing','Trước: test thủ công một ngày. Sau: vài tiếng.','I spearheaded an automation testing project. Before that, QC tested every version update and security fix manually. After we launched it, testing time dropped from one day to a few hours.']];
+$('st').innerHTML=ST.map(s=>`<details><summary>${s[0]}</summary><p class="mute">${s[1]}</p><details><summary style="font-size:16px">Mở bản mẫu tiếng Anh</summary><p lang="en">${s[2]}</p></details></details>`).join('');
+
+const CK=['Xem website công ty và nói được sản phẩm chính trong một câu','Kể trôi chảy hai dự án: candidate search và RAG','Lướt qua Azure: dịch vụ nào tương đương với AWS','Thử mạng, camera, micro và chuẩn bị 4G dự phòng','Đăng nhập thử Microsoft Teams','Chuẩn bị hai câu hỏi cho lead engineer, ví dụ về việc tách monolith'];
+$('ck').innerHTML=CK.map((c,i)=>`<label class="check"><input type="checkbox" id="ck${i}" ${S.ck[i]?'checked':''}><span>${c}</span></label>`).join('');
+$('ck').onchange=e=>{S.ck[e.target.id.slice(2)]=e.target.checked;save()};
+}</script>
+</body>
+</html>
